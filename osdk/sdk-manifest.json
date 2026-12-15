@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaname-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiKaname",
+  "ontologySha256": "f35fb5f7df21b0564749fcc67a0b5afb0f2e11c725ad46161715dedc8c366cc7",
+  "ontologyMetadataSha256": "454b5b0be48cf56721cad92b6f7a5a1c6b166a6e4078713496d693bb8284f452",
+  "sdkTreeSha256": "f5cd0c41f7ca2660609a9ba6c8c721bc5a28ac4722374978d57122b6318830dc",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b03544fe640c7414bc750f43c8235b34d548f0ad573bb63d8b1f0e32c3dfa6cb"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "e14289e965365eff07356e449879075a4050722ee30786b7b063b4c62692f0f4"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1598d421b507dea6d9c8e5e80d002ee4373f2d5d4521e26b488042b3d3609821"
+    },
+    {
+      "path": "sdk/ontology/actions/computeLeverageRank.ts",
+      "sha256": "0a8bc6cb02ba0bc262a8e036aad52b29bc6259bbf46746a8df98a96f617f35cf"
+    },
+    {
+      "path": "sdk/ontology/actions/emitDatom.ts",
+      "sha256": "b7579844d5256c84179f2a6352a5812d32486e80d9e7e613e4edd936d820abef"
+    },
+    {
+      "path": "sdk/ontology/actions/generateOsekaiProposal.ts",
+      "sha256": "26fadbf78f9a4d912c4490bad6d14a24713814d40554ee6fd4e1b0d6baca7189"
+    },
+    {
+      "path": "sdk/ontology/actions/runCoverageReport.ts",
+      "sha256": "27f6ef1ae897d6538677996f82d01f6d87559cc8ee0c1dba14ac79a1a9900704"
+    },
+    {
+      "path": "sdk/ontology/actions/syncObservatoryDomain.ts",
+      "sha256": "bc21fcecb1401c5bbb3212775d95befa5600e212b5ea93883790822765937faf"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "eb055dfc605a22baa9c07da69b8aea76c09f1614a4b26ff608f27965bd83bea6"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "c46d1a134c735445dd6e21ee127eed5e6a639a1dc9cef70e275db426c06102ee"
+    },
+    {
+      "path": "sdk/ontology/objects/CoverageReport.ts",
+      "sha256": "b330f726c1d9a055f943e7ce3ce91f073bf3425e0b6f1cba5b4a40c99bd18ab6"
+    },
+    {
+      "path": "sdk/ontology/objects/DatomRecord.ts",
+      "sha256": "518b38788aaa52a191ee1022b27b296bb3b09ae7fdeed85e101c7fad08d78025"
+    },
+    {
+      "path": "sdk/ontology/objects/GraphNode.ts",
+      "sha256": "e5c9c0287ee7cb2a54b96c1f9b78e637349d165993c16698b6be324c537ef4d5"
+    },
+    {
+      "path": "sdk/ontology/objects/LeveragePoint.ts",
+      "sha256": "06a7b5d0bb5292e206e7367a9f4351f681eb6fc55b97664c30fbb255dd25e56e"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservatoryDomain.ts",
+      "sha256": "0c293acda134f5c91abd69afbd94c8ec5eb7be98997fcdddae93047deb10879d"
+    },
+    {
+      "path": "sdk/ontology/objects/OsekaiProposal.ts",
+      "sha256": "a5d632badcca24bb95b01b1edfcb0c52357c450a271426858e717bb40678a1b9"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
