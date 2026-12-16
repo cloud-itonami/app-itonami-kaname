@@ -18,25 +18,34 @@ import type {
 
 export namespace GraphNode {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'centralityScore'
-    | 'coverageRatio'
     | 'createdAt'
+    | 'crossDomainEdges'
+    | 'domainOrigin'
     | 'egressPermitted'
-    | 'energyJoinScore'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'lastUpdatedAt'
     | 'nodeLabel'
-    | 'sourceDomainId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly rankedLeveragePoints: LeveragePoint.ObjectSet;
+    readonly derivedLeveragePoints: LeveragePoint.ObjectSet;
     readonly sourceDomain: $SingleLinkAccessor<ObservatoryDomain>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,27 +55,27 @@ export namespace GraphNode {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageRatio'
-     */
-    readonly coverageRatio: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrossDomainEdges'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crossDomainEdges: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EnergyJoinScore'
+     *   display name: 'DomainOrigin'
      */
-    readonly energyJoinScore: $PropType['double'] | undefined;
+    readonly domainOrigin: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +97,27 @@ export namespace GraphNode {
     /**
      *   property status: active
      *
+     *   display name: 'LastUpdatedAt'
+     */
+    readonly lastUpdatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'NodeLabel'
      */
     readonly nodeLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceDomainId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceDomainId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +160,8 @@ export interface GraphNode extends $ObjectTypeDefinition {
     strictProps: GraphNode.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GraphNode';
-    description: 'A node in the multilayer graph produced by joining per-domain observatory outputs.';
-    displayName: 'グラフノード (Graph Node)';
+    description: 'A node in the multilayer graph representing an entity or concept within a domain, connected by edges to other nodes across domains.';
+    displayName: 'Graph Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,13 +169,13 @@ export interface GraphNode extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      rankedLeveragePoints: $ObjectMetadata.Link<LeveragePoint, true>;
+      derivedLeveragePoints: $ObjectMetadata.Link<LeveragePoint, true>;
       sourceDomain: $ObjectMetadata.Link<ObservatoryDomain, false>;
     };
     pluralDisplayName: '';
@@ -164,15 +185,15 @@ export interface GraphNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CentralityScore'
+       *   display name: 'CanonicalTargetId'
        */
-      centralityScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageRatio'
+       *   display name: 'CentralityScore'
        */
-      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      centralityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,15 +203,21 @@ export interface GraphNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrossDomainEdges'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crossDomainEdges: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnergyJoinScore'
+       *   display name: 'DomainOrigin'
        */
-      energyJoinScore: $PropertyDef<'double', 'nullable', 'single'>;
+      domainOrigin: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +239,27 @@ export interface GraphNode extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastUpdatedAt'
+       */
+      lastUpdatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'NodeLabel'
        */
       nodeLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceDomainId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceDomainId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

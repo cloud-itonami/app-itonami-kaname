@@ -11,23 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitDatom {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    attributeName: {
+      displayName: 'AttributeName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    datomAttribute: {
-      displayName: 'DatomAttribute';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    datomValue: {
-      displayName: 'DatomValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,17 +59,29 @@ export namespace emitDatom {
       nullable: false;
       type: 'string';
     };
-    isVerified: {
-      displayName: 'IsVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    sourceObservatoryId: {
-      displayName: 'SourceObservatoryId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    subjectEntity: {
+      displayName: 'SubjectEntity';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    transactionId: {
+      displayName: 'TransactionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,17 +95,23 @@ export namespace emitDatom {
       nullable: false;
       type: 'string';
     };
+    valueString: {
+      displayName: 'ValueString';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Emit a new datom record from the ingested observatory data into the Kotoba datom store.
+   * Emits a new datom (e + a + v + tx) from an observatory domain into the multilayer graph.
    */
   export interface Params {
+    readonly attributeName: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly datomAttribute: ActionParam.PrimitiveType<'string'>;
-
-    readonly datomValue: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,19 +123,25 @@ export namespace emitDatom {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceObservatoryId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly subjectEntity: ActionParam.PrimitiveType<'string'>;
+
+    readonly transactionId?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly valueString: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emit a new datom record from the ingested observatory data into the Kotoba datom store.
+     * Emits a new datom (e + a + v + tx) from an observatory domain into the multilayer graph.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitDatom.Params,
@@ -132,29 +156,32 @@ export namespace emitDatom {
 }
 
 /**
- * Emit a new datom record from the ingested observatory data into the Kotoba datom store.
+ * Emits a new datom (e + a + v + tx) from an observatory domain into the multilayer graph.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} attributeName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} datomAttribute
- * @param {ActionParam.PrimitiveType<"string">} datomValue
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
- * @param {ActionParam.PrimitiveType<"string">} sourceObservatoryId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} subjectEntity
+ * @param {ActionParam.PrimitiveType<"integer">} [transactionId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} valueString
  */
 export interface emitDatom extends ActionDefinition<emitDatom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitDatom';
-    description: 'Emit a new datom record from the ingested observatory data into the Kotoba datom store.';
+    description: 'Emits a new datom (e + a + v + tx) from an observatory domain into the multilayer graph.';
     displayName: 'Emit Datom';
     modifiedEntities: {
       DatomRecord: {

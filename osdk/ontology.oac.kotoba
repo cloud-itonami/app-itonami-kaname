@@ -6,76 +6,84 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kaname")
   (:iri-base "https://itonami.cloud/ns/kaname-leverage-synthesis#")
-
-  (class :kaname-leverage-synthesis/LeveragePoint
-    (:extends [:kotoba/Resource])
-    (:implements [:kaname-leverage-synthesis/DomainGovernedArtifact])
-    (:primary-key :kaname-leverage-synthesis/entityId)
-    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/concentrationScore :kaname-leverage-synthesis/versatilityWeight :kaname-leverage-synthesis/bridgeLoad :kaname-leverage-synthesis/opennessDiscount :kaname-leverage-synthesis/compositeLeverage :kaname-leverage-synthesis/domainsSpanned])
-    (:invariant "L_i must be non-negative and compositeLeverage must equal C_i · (V_i / D) · (1 + B_i) · (1 − open_i) within floating-point tolerance.")
-    (:meaning "Structural bottleneck identification"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kaname-leverage-synthesis/ObservatoryDomain
     (:extends [:kotoba/Resource])
-    (:implements [:kaname-leverage-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kaname-leverage-synthesis/entityId)
-    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/domainName :kaname-leverage-synthesis/observatoryCode :kaname-leverage-synthesis/nodeCount :kaname-leverage-synthesis/edgeCount :kaname-leverage-synthesis/isActive :kaname-leverage-synthesis/lastSyncAt])
-    (:invariant "Each ObservatoryDomain must have a unique observatoryCode and isActive must be true before any DatomRecord can be emitted from it.")
-    (:meaning "Per-domain data source governance"))
-
-  (class :kaname-leverage-synthesis/GraphNode
-    (:extends [:kotoba/Resource])
-    (:implements [:kaname-leverage-synthesis/DomainGovernedArtifact])
-    (:primary-key :kaname-leverage-synthesis/entityId)
-    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/nodeLabel :kaname-leverage-synthesis/centralityScore :kaname-leverage-synthesis/coverageRatio :kaname-leverage-synthesis/energyJoinScore :kaname-leverage-synthesis/sourceDomainId])
-    (:invariant "coverageRatio must be in [0.0, 1.0] and centralityScore must be non-negative.")
-    (:meaning "Multilayer graph topology"))
-
-  (class :kaname-leverage-synthesis/OsekaiProposal
-    (:extends [:kotoba/Resource])
-    (:implements [:kaname-leverage-synthesis/DomainGovernedArtifact])
-    (:primary-key :kaname-leverage-synthesis/entityId)
-    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/proposalTitle :kaname-leverage-synthesis/targetLeveragePointId :kaname-leverage-synthesis/expectedResilienceGain :kaname-leverage-synthesis/safetyCharterCompliant :kaname-leverage-synthesis/proposedAt :kaname-leverage-synthesis/status])
-    (:invariant "safetyCharterCompliant must be true before status can transition from draft to reviewed.")
-    (:meaning "Intervention proposal safety gate"))
+    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/domainName :kaname-leverage-synthesis/domainCategory :kaname-leverage-synthesis/isActive :kaname-leverage-synthesis/lastSyncedAt])
+    (:invariant "L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i); 要 = argmax L; concentration alone is not the bottleneck — versatility is the system-of-sys")
+    (:meaning "S-form specification for the 要 (律速) leverage-point computation"))
 
   (class :kaname-leverage-synthesis/DatomRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kaname-leverage-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kaname-leverage-synthesis/entityId)
-    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/datomAttribute :kaname-leverage-synthesis/datomValue :kaname-leverage-synthesis/sourceObservatoryId :kaname-leverage-synthesis/emittedAt :kaname-leverage-synthesis/isVerified])
-    (:invariant "isVerified must be true before the datom is included in any graph join computation.")
-    (:meaning "Fact-level data provenance"))
+    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/subjectEntity :kaname-leverage-synthesis/attributeName :kaname-leverage-synthesis/valueString :kaname-leverage-synthesis/transactionId :kaname-leverage-synthesis/emittedAt])
+    (:invariant "Every osekai proposal must bind to a validated leverage point via validationDigest; executionMode gates VALIDATE_ONLY vs VALIDATE_AND_EXECUT")
+    (:meaning "S-form specification for the おせっかい intervention proposal"))
+
+  (class :kaname-leverage-synthesis/LeveragePoint
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kaname-leverage-synthesis/entityId)
+    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/concentrationScore :kaname-leverage-synthesis/versatilityScore :kaname-leverage-synthesis/bridgeLoad :kaname-leverage-synthesis/opennessDiscount :kaname-leverage-synthesis/compositeLeverage :kaname-leverage-synthesis/isRanked])
+    (:invariant "Each datom must carry a monotonically increasing transactionId; emittedAt must be after the sourceDomain's lastSyncedAt; valueString must co")
+    (:meaning "S-form specification for datom emission from observatory domains"))
+
+  (class :kaname-leverage-synthesis/OsekaiProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kaname-leverage-synthesis/entityId)
+    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/proposalTitle :kaname-leverage-synthesis/interventionDescription :kaname-leverage-synthesis/targetDomainsAffected :kaname-leverage-synthesis/proposedAt])
+    (:invariant "coverageRatio = totalDomainsCovered / totalDomainsExpected; stalenessThreshold must not exceed the maximum acceptable staleness for any acti")
+    (:meaning "S-form specification for domain coverage measurement"))
 
   (class :kaname-leverage-synthesis/CoverageReport
     (:extends [:kotoba/Resource])
-    (:implements [:kaname-leverage-synthesis/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kaname-leverage-synthesis/entityId)
-    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/totalDomainsCovered :kaname-leverage-synthesis/totalDomainsExpected :kaname-leverage-synthesis/connectivityIndex :kaname-leverage-synthesis/gapsIdentified :kaname-leverage-synthesis/generatedAt])
-    (:invariant "totalDomainsCovered must be less than or equal to totalDomainsExpected and connectivityIndex must be in [0.0, 1.0].")
-    (:meaning "Domain completeness assessment"))
+    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/totalDomainsCovered :kaname-leverage-synthesis/totalDomainsExpected :kaname-leverage-synthesis/coverageRatio :kaname-leverage-synthesis/stalenessThreshold :kaname-leverage-synthesis/generatedAt])
+    (:invariant "centralityScore must be in [0, 1]; crossDomainEdges must be non-negative; domainOrigin must match an active ObservatoryDomain.")
+    (:meaning "S-form specification for graph node centrality within the multilayer graph"))
 
-  (relation :kaname-leverage-synthesis/domainContributesNodes
+  (class :kaname-leverage-synthesis/GraphNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kaname-leverage-synthesis/entityId)
+    (:required [:kaname-leverage-synthesis/entityId :kaname-leverage-synthesis/nodeLabel :kaname-leverage-synthesis/centralityScore :kaname-leverage-synthesis/domainOrigin :kaname-leverage-synthesis/crossDomainEdges :kaname-leverage-synthesis/lastUpdatedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A node in the multilayer graph representing an entity or concept within a domain, connected by edges to other nodes across domains."))
+
+  (relation :kaname-leverage-synthesis/domainEmitsDatom
+    (:from :kaname-leverage-synthesis/ObservatoryDomain)
+    (:to :kaname-leverage-synthesis/DatomRecord)
+    (:foreign-key :kaname-leverage-synthesis/entityId))
+
+  (relation :kaname-leverage-synthesis/domainContainsGraphNode
     (:from :kaname-leverage-synthesis/ObservatoryDomain)
     (:to :kaname-leverage-synthesis/GraphNode)
     (:foreign-key :kaname-leverage-synthesis/entityId))
 
-  (relation :kaname-leverage-synthesis/nodeRankedAsLeverage
+  (relation :kaname-leverage-synthesis/graphNodeYieldsLeveragePoint
     (:from :kaname-leverage-synthesis/GraphNode)
     (:to :kaname-leverage-synthesis/LeveragePoint)
     (:foreign-key :kaname-leverage-synthesis/entityId))
 
-  (relation :kaname-leverage-synthesis/leveragePointDrivesProposal
+  (relation :kaname-leverage-synthesis/leveragePointDrivesOsekai
     (:from :kaname-leverage-synthesis/LeveragePoint)
     (:to :kaname-leverage-synthesis/OsekaiProposal)
-    (:foreign-key :kaname-leverage-synthesis/entityId))
-
-  (relation :kaname-leverage-synthesis/domainEmitsDatoms
-    (:from :kaname-leverage-synthesis/ObservatoryDomain)
-    (:to :kaname-leverage-synthesis/DatomRecord)
     (:foreign-key :kaname-leverage-synthesis/entityId))
 
   (relation :kaname-leverage-synthesis/domainCoveredByReport
@@ -83,34 +91,46 @@
     (:to :kaname-leverage-synthesis/CoverageReport)
     (:foreign-key :kaname-leverage-synthesis/entityId))
 
+  (cross-relation :kaname-leverage-synthesis/kanameLeverageSynthesisToRepositoryAnchor
+    (:from :kaname-leverage-synthesis/ObservatoryDomain)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kaname-leverage-synthesis/repositoryAnchorId))
+
+  (cross-relation :kaname-leverage-synthesis/kanameLeverageSynthesisToCanonicalParent
+    (:from :kaname-leverage-synthesis/ObservatoryDomain)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kaname-leverage-synthesis/canonicalTargetId))
+
   (action :kaname-leverage-synthesis/compute-leverage-rank
     (:target :kaname-leverage-synthesis/LeveragePoint)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Recompute L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all graph nodes and rank them to identify the top leverage point."))
+    (:meaning "Recomputes the composite leverage score L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all leverage points and marks the argmax as the 要."))
 
   (action :kaname-leverage-synthesis/emit-datom
     (:target :kaname-leverage-synthesis/DatomRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Emit a new datom record from the ingested observatory data into the Kotoba datom store."))
+    (:meaning "Emits a new datom (e + a + v + tx) from an observatory domain into the multilayer graph."))
 
   (action :kaname-leverage-synthesis/generate-osekai-proposal
     (:target :kaname-leverage-synthesis/OsekaiProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generate an intervention proposal targeting the highest-ranked leverage point, validated against the safety charter."))
+    (:meaning "Generates an osekai proposal from the top-ranked leverage point, specifying the opening intervention and expected cross-domain impact."))
 
   (action :kaname-leverage-synthesis/run-coverage-report
     (:target :kaname-leverage-synthesis/CoverageReport)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Execute the coverage_report method to produce a domain coverage and connectivity summary."))
+    (:meaning "Executes a coverage analysis across all observatory domains and produces a freshness and completeness report."))
 
   (action :kaname-leverage-synthesis/sync-observatory-domain
     (:target :kaname-leverage-synthesis/ObservatoryDomain)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Trigger data ingestion and synchronization for a specific observatory domain into the multilayer graph."))
+    (:meaning "Synchronizes an observatory domain with the multilayer graph, updating its lastSyncedAt timestamp and refreshing emitted datoms."))
 
 )

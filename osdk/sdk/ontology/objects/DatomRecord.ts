@@ -17,18 +17,21 @@ import type {
 
 export namespace DatomRecord {
   export type PropertyKeys =
+    | 'attributeName'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomAttribute'
-    | 'datomValue'
     | 'egressPermitted'
     | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isVerified'
-    | 'sourceObservatoryId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'subjectEntity'
+    | 'transactionId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'valueString';
 
   export interface Links {
     readonly sourceDomain: $SingleLinkAccessor<ObservatoryDomain>;
@@ -38,21 +41,21 @@ export namespace DatomRecord {
     /**
      *   property status: active
      *
+     *   display name: 'AttributeName'
+     */
+    readonly attributeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomAttribute'
-     */
-    readonly datomAttribute: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomValue'
-     */
-    readonly datomValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +89,27 @@ export namespace DatomRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceObservatoryId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceObservatoryId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SubjectEntity'
+     */
+    readonly subjectEntity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransactionId'
+     */
+    readonly transactionId: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -107,6 +122,12 @@ export namespace DatomRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValueString'
+     */
+    readonly valueString: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +158,8 @@ export interface DatomRecord extends $ObjectTypeDefinition {
     strictProps: DatomRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DatomRecord';
-    description: 'A datom emitted by the datom_emit method, representing a single fact in the Kotoba datom store.';
-    displayName: 'ダトム記録 (Datom Record)';
+    description: 'A single datom (e + a + v + tx) emitted by an observatory into the multilayer graph, representing an atomic assertion about a domain state.';
+    displayName: 'Datom Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,10 +167,10 @@ export interface DatomRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceDomain: $ObjectMetadata.Link<ObservatoryDomain, false>;
@@ -161,21 +182,21 @@ export interface DatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AttributeName'
+       */
+      attributeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomAttribute'
-       */
-      datomAttribute: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomValue'
-       */
-      datomValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +230,27 @@ export interface DatomRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceObservatoryId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceObservatoryId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SubjectEntity'
+       */
+      subjectEntity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransactionId'
+       */
+      transactionId: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,6 +263,12 @@ export interface DatomRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValueString'
+       */
+      valueString: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.DatomRecord';
     status: 'ACTIVE';

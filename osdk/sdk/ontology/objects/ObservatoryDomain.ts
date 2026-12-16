@@ -1,9 +1,11 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GraphNode } from './GraphNode.js';
 import type { DatomRecord } from './DatomRecord.js';
+import type { GraphNode } from './GraphNode.js';
 import type { CoverageReport } from './CoverageReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +21,36 @@ import type {
 
 export namespace ObservatoryDomain {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'domainCategory'
     | 'domainName'
-    | 'edgeCount'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastSyncAt'
-    | 'nodeCount'
-    | 'observatoryCode'
+    | 'lastSyncedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributedNodes: GraphNode.ObjectSet;
-    readonly coveredByReports: CoverageReport.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly coverageReports: CoverageReport.ObjectSet;
     readonly emittedDatoms: DatomRecord.ObjectSet;
+    readonly graphNodes: GraphNode.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +60,15 @@ export namespace ObservatoryDomain {
     /**
      *   property status: active
      *
-     *   display name: 'DomainName'
+     *   display name: 'DomainCategory'
      */
-    readonly domainName: $PropType['string'] | undefined;
+    readonly domainCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EdgeCount'
+     *   display name: 'DomainName'
      */
-    readonly edgeCount: $PropType['integer'] | undefined;
+    readonly domainName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,21 +102,21 @@ export namespace ObservatoryDomain {
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncAt'
+     *   display name: 'LastSyncedAt'
      */
-    readonly lastSyncAt: $PropType['timestamp'] | undefined;
+    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NodeCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly nodeCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservatoryCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly observatoryCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,8 +159,8 @@ export interface ObservatoryDomain extends $ObjectTypeDefinition {
     strictProps: ObservatoryDomain.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ObservatoryDomain';
-    description: 'A per-domain observatory (tsumugi, keizu, kabuto, chie, shiori, abaki, shionome, busshi, hokorobi, kosatsu, inochi) contributing nodes to the multilayer graph.';
-    displayName: '観測所領域 (Observatory Domain)';
+    description: 'A per-domain observatory (tsumugi, keizu, kabuto, chie, shiori, abaki, shionome, busshi, hokorobi, kosatsu, inochi) that monitors a specific domain and emits datoms into the multil';
+    displayName: 'Observatory Domain';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +168,28 @@ export interface ObservatoryDomain extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributedNodes: $ObjectMetadata.Link<GraphNode, true>;
-      coveredByReports: $ObjectMetadata.Link<CoverageReport, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      coverageReports: $ObjectMetadata.Link<CoverageReport, true>;
       emittedDatoms: $ObjectMetadata.Link<DatomRecord, true>;
+      graphNodes: $ObjectMetadata.Link<GraphNode, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +199,15 @@ export interface ObservatoryDomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DomainName'
+       *   display name: 'DomainCategory'
        */
-      domainName: $PropertyDef<'string', 'nullable', 'single'>;
+      domainCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EdgeCount'
+       *   display name: 'DomainName'
        */
-      edgeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      domainName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,21 +241,21 @@ export interface ObservatoryDomain extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncAt'
+       *   display name: 'LastSyncedAt'
        */
-      lastSyncAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NodeCount'
+       *   display name: 'OntologyVerificationState'
        */
-      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservatoryCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      observatoryCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

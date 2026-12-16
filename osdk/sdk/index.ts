@@ -13,8 +13,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CoverageReport,
   DatomRecord,
+  RepositoryAnchor,
   GraphNode,
   LeveragePoint,
+  SekaiShushuDomain,
   ObservatoryDomain,
   OsekaiProposal,
 } from './ontology/objects.js';
