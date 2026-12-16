@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-leverage-rank": {
       "apiName": "compute-leverage-rank",
-      "description": "Recompute L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all graph nodes and rank them to identify the top leverage point.",
+      "description": "Recomputes the composite leverage score L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all leverage points and marks the argmax as the 要.",
       "displayName": "Compute Leverage Rank",
       "operations": [
         {
@@ -18,6 +18,15 @@
           "description": "",
           "displayName": "BridgeLoad",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "compositeLeverage": {
@@ -45,15 +54,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "domainsSpanned": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "DomainsSpanned",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -136,12 +136,39 @@
             }
           }
         },
+        "isRanked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRanked",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "opennessDiscount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
           "displayName": "OpennessDiscount",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -163,12 +190,12 @@
           "required": true,
           "typeClasses": []
         },
-        "versatilityWeight": {
+        "versatilityScore": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "VersatilityWeight",
+          "displayName": "VersatilityScore",
           "required": true,
           "typeClasses": []
         }
@@ -178,7 +205,7 @@
     },
     "emit-datom": {
       "apiName": "emit-datom",
-      "description": "Emit a new datom record from the ingested observatory data into the Kotoba datom store.",
+      "description": "Emits a new datom (e + a + v + tx) from an observatory domain into the multilayer graph.",
       "displayName": "Emit Datom",
       "operations": [
         {
@@ -187,30 +214,30 @@
         }
       ],
       "parameters": {
+        "attributeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AttributeName",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomAttribute": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomAttribute",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomValue": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomValue",
           "required": true,
           "typeClasses": []
         },
@@ -303,22 +330,40 @@
             }
           }
         },
-        "isVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsVerified",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceObservatoryId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceObservatoryId",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "subjectEntity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SubjectEntity",
           "required": true,
+          "typeClasses": []
+        },
+        "transactionId": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TransactionId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -338,6 +383,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "valueString": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValueString",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.emit-datom",
@@ -345,7 +399,7 @@
     },
     "generate-osekai-proposal": {
       "apiName": "generate-osekai-proposal",
-      "description": "Generate an intervention proposal targeting the highest-ranked leverage point, validated against the safety charter.",
+      "description": "Generates an osekai proposal from the top-ranked leverage point, specifying the opening intervention and expected cross-domain impact.",
       "displayName": "Generate Osekai Proposal",
       "operations": [
         {
@@ -354,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -407,15 +470,6 @@
               }
             }
           }
-        },
-        "expectedResilienceGain": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "ExpectedResilienceGain",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -452,6 +506,24 @@
             }
           }
         },
+        "interventionDescription": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "InterventionDescription",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "proposalTitle": {
           "dataType": {
             "type": "string"
@@ -470,30 +542,21 @@
           "required": false,
           "typeClasses": []
         },
-        "safetyCharterCompliant": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "SafetyCharterCompliant",
-          "required": false,
-          "typeClasses": []
-        },
-        "status": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
-        "targetLeveragePointId": {
+        "targetDomainsAffected": {
           "dataType": {
-            "type": "string"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "TargetLeveragePointId",
+          "displayName": "TargetDomainsAffected",
           "required": true,
           "typeClasses": []
         },
@@ -521,7 +584,7 @@
     },
     "run-coverage-report": {
       "apiName": "run-coverage-report",
-      "description": "Execute the coverage_report method to produce a domain coverage and connectivity summary.",
+      "description": "Executes a coverage analysis across all observatory domains and produces a freshness and completeness report.",
       "displayName": "Run Coverage Report",
       "operations": [
         {
@@ -530,12 +593,21 @@
         }
       ],
       "parameters": {
-        "connectivityIndex": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageRatio": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ConnectivityIndex",
+          "displayName": "CoverageRatio",
           "required": true,
           "typeClasses": []
         },
@@ -592,15 +664,6 @@
               }
             }
           }
-        },
-        "gapsIdentified": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "GapsIdentified",
-          "required": false,
-          "typeClasses": []
         },
         "generatedAt": {
           "dataType": {
@@ -646,6 +709,33 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "stalenessThreshold": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "StalenessThreshold",
+          "required": false,
+          "typeClasses": []
+        },
         "totalDomainsCovered": {
           "dataType": {
             "type": "integer"
@@ -688,7 +778,7 @@
     },
     "sync-observatory-domain": {
       "apiName": "sync-observatory-domain",
-      "description": "Trigger data ingestion and synchronization for a specific observatory domain into the multilayer graph.",
+      "description": "Synchronizes an observatory domain with the multilayer graph, updating its lastSyncedAt timestamp and refreshing emitted datoms.",
       "displayName": "Sync Observatory Domain",
       "operations": [
         {
@@ -697,12 +787,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "domainCategory": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DomainCategory",
           "required": true,
           "typeClasses": []
         },
@@ -713,15 +821,6 @@
           "description": "",
           "displayName": "DomainName",
           "required": true,
-          "typeClasses": []
-        },
-        "edgeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EdgeCount",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -810,34 +909,34 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "lastSyncAt": {
+        "lastSyncedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastSyncAt",
+          "displayName": "LastSyncedAt",
           "required": false,
           "typeClasses": []
         },
-        "nodeCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "NodeCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "observatoryCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservatoryCode",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -865,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-kaname under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -997,8 +1088,8 @@
         "aliases": [],
         "apiName": "CoverageReport",
         "datasources": [],
-        "description": "A report summarizing domain coverage and graph connectivity produced by the coverage_report method.",
-        "displayName": "カバレッジ報告 (Coverage Report)",
+        "description": "A report measuring the completeness and freshness of observatory coverage across all domains in the multilayer graph.",
+        "displayName": "Coverage Report",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1007,12 +1098,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "connectivityIndex": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageRatio": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ConnectivityIndex",
-            "rid": "ri.CoverageReport.connectivityIndex",
+            "displayName": "CoverageRatio",
+            "rid": "ri.CoverageReport.coverageRatio",
             "status": {
               "type": "active"
             },
@@ -1067,18 +1170,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gapsIdentified": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "GapsIdentified",
-            "rid": "ri.CoverageReport.gapsIdentified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "generatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1097,6 +1188,42 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.CoverageReport.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageReport.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stalenessThreshold": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StalenessThreshold",
+            "rid": "ri.CoverageReport.stalenessThreshold",
             "status": {
               "type": "active"
             },
@@ -1161,7 +1288,7 @@
     "DatomRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1174,7 +1301,7 @@
           "cardinality": "ONE",
           "displayName": "sourceDomain",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ObservatoryDomain.domain-emits-datoms.DatomRecord",
+          "linkTypeRid": "ri.ObservatoryDomain.domain-emits-datom.DatomRecord",
           "objectTypeApiName": "ObservatoryDomain",
           "status": "ACTIVE"
         }
@@ -1183,8 +1310,8 @@
         "aliases": [],
         "apiName": "DatomRecord",
         "datasources": [],
-        "description": "A datom emitted by the datom_emit method, representing a single fact in the Kotoba datom store.",
-        "displayName": "ダトム記録 (Datom Record)",
+        "description": "A single datom (e + a + v + tx) emitted by an observatory into the multilayer graph, representing an atomic assertion about a domain state.",
+        "displayName": "Datom Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1193,36 +1320,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "attributeName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AttributeName",
+            "rid": "ri.DatomRecord.attributeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DatomRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DatomRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomAttribute": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomAttribute",
-            "rid": "ri.DatomRecord.datomAttribute",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomValue": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomValue",
-            "rid": "ri.DatomRecord.datomValue",
             "status": {
               "type": "active"
             },
@@ -1289,24 +1416,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsVerified",
-            "rid": "ri.DatomRecord.isVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DatomRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceObservatoryId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceObservatoryId",
-            "rid": "ri.DatomRecord.sourceObservatoryId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DatomRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subjectEntity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SubjectEntity",
+            "rid": "ri.DatomRecord.subjectEntity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "transactionId": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TransactionId",
+            "rid": "ri.DatomRecord.transactionId",
             "status": {
               "type": "active"
             },
@@ -1336,6 +1487,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "valueString": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValueString",
+            "rid": "ri.DatomRecord.valueString",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DatomRecord",
@@ -1347,7 +1510,7 @@
     "GraphNode": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1360,15 +1523,15 @@
           "cardinality": "ONE",
           "displayName": "sourceDomain",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ObservatoryDomain.domain-contributes-nodes.GraphNode",
+          "linkTypeRid": "ri.ObservatoryDomain.domain-contains-graph-node.GraphNode",
           "objectTypeApiName": "ObservatoryDomain",
           "status": "ACTIVE"
         },
         {
-          "apiName": "rankedLeveragePoints",
+          "apiName": "derivedLeveragePoints",
           "cardinality": "MANY",
-          "displayName": "rankedLeveragePoints",
-          "linkTypeRid": "ri.GraphNode.node-ranked-as-leverage.LeveragePoint",
+          "displayName": "derivedLeveragePoints",
+          "linkTypeRid": "ri.GraphNode.graph-node-yields-leverage-point.LeveragePoint",
           "objectTypeApiName": "LeveragePoint",
           "status": "ACTIVE"
         }
@@ -1377,8 +1540,8 @@
         "aliases": [],
         "apiName": "GraphNode",
         "datasources": [],
-        "description": "A node in the multilayer graph produced by joining per-domain observatory outputs.",
-        "displayName": "グラフノード (Graph Node)",
+        "description": "A node in the multilayer graph representing an entity or concept within a domain, connected by edges to other nodes across domains.",
+        "displayName": "Graph Node",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1387,24 +1550,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "centralityScore": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CentralityScore",
-            "rid": "ri.GraphNode.centralityScore",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GraphNode.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageRatio": {
+          "centralityScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "CoverageRatio",
-            "rid": "ri.GraphNode.coverageRatio",
+            "displayName": "CentralityScore",
+            "rid": "ri.GraphNode.centralityScore",
             "status": {
               "type": "active"
             },
@@ -1423,24 +1586,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "crossDomainEdges": {
             "dataType": {
-              "type": "boolean"
+              "type": "integer"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.GraphNode.egressPermitted",
+            "displayName": "CrossDomainEdges",
+            "rid": "ri.GraphNode.crossDomainEdges",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "energyJoinScore": {
+          "domainOrigin": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "EnergyJoinScore",
-            "rid": "ri.GraphNode.energyJoinScore",
+            "displayName": "DomainOrigin",
+            "rid": "ri.GraphNode.domainOrigin",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.GraphNode.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1483,6 +1658,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "lastUpdatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastUpdatedAt",
+            "rid": "ri.GraphNode.lastUpdatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "nodeLabel": {
             "dataType": {
               "type": "string"
@@ -1495,12 +1682,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceDomainId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceDomainId",
-            "rid": "ri.GraphNode.sourceDomainId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GraphNode.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GraphNode.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1541,7 +1740,7 @@
     "LeveragePoint": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1550,19 +1749,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceNode",
+          "apiName": "sourceGraphNode",
           "cardinality": "ONE",
-          "displayName": "sourceNode",
+          "displayName": "sourceGraphNode",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GraphNode.node-ranked-as-leverage.LeveragePoint",
+          "linkTypeRid": "ri.GraphNode.graph-node-yields-leverage-point.LeveragePoint",
           "objectTypeApiName": "GraphNode",
           "status": "ACTIVE"
         },
         {
-          "apiName": "drivenProposals",
+          "apiName": "proposedInterventions",
           "cardinality": "MANY",
-          "displayName": "drivenProposals",
-          "linkTypeRid": "ri.LeveragePoint.leverage-point-drives-proposal.OsekaiProposal",
+          "displayName": "proposedInterventions",
+          "linkTypeRid": "ri.LeveragePoint.leverage-point-drives-osekai.OsekaiProposal",
           "objectTypeApiName": "OsekaiProposal",
           "status": "ACTIVE"
         }
@@ -1571,8 +1770,8 @@
         "aliases": [],
         "apiName": "LeveragePoint",
         "datasources": [],
-        "description": "A structural position in the multilayer graph whose release most improves resilience across the maximum number of domains.",
-        "displayName": "要 (Kaname)",
+        "description": "A computed structural position in the multilayer graph whose release most improves resilience across the maximum number of domains, scored by L_i = C_i · (V_i / D) · (1 + B_i) · (1",
+        "displayName": "Leverage Point (律速)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1587,6 +1786,18 @@
             },
             "displayName": "BridgeLoad",
             "rid": "ri.LeveragePoint.bridgeLoad",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LeveragePoint.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1623,18 +1834,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.LeveragePoint.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "domainsSpanned": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "DomainsSpanned",
-            "rid": "ri.LeveragePoint.domainsSpanned",
             "status": {
               "type": "active"
             },
@@ -1689,12 +1888,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isRanked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRanked",
+            "rid": "ri.LeveragePoint.isRanked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LeveragePoint.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "opennessDiscount": {
             "dataType": {
               "type": "double"
             },
             "displayName": "OpennessDiscount",
             "rid": "ri.LeveragePoint.opennessDiscount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LeveragePoint.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1725,12 +1960,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "versatilityWeight": {
+          "versatilityScore": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "VersatilityWeight",
-            "rid": "ri.LeveragePoint.versatilityWeight",
+            "displayName": "VersatilityScore",
+            "rid": "ri.LeveragePoint.versatilityScore",
             "status": {
               "type": "active"
             },
@@ -1747,7 +1982,7 @@
     "ObservatoryDomain": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1756,27 +1991,45 @@
       },
       "linkTypes": [
         {
-          "apiName": "contributedNodes",
-          "cardinality": "MANY",
-          "displayName": "contributedNodes",
-          "linkTypeRid": "ri.ObservatoryDomain.domain-contributes-nodes.GraphNode",
-          "objectTypeApiName": "GraphNode",
-          "status": "ACTIVE"
-        },
-        {
           "apiName": "emittedDatoms",
           "cardinality": "MANY",
           "displayName": "emittedDatoms",
-          "linkTypeRid": "ri.ObservatoryDomain.domain-emits-datoms.DatomRecord",
+          "linkTypeRid": "ri.ObservatoryDomain.domain-emits-datom.DatomRecord",
           "objectTypeApiName": "DatomRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "coveredByReports",
+          "apiName": "graphNodes",
           "cardinality": "MANY",
-          "displayName": "coveredByReports",
+          "displayName": "graphNodes",
+          "linkTypeRid": "ri.ObservatoryDomain.domain-contains-graph-node.GraphNode",
+          "objectTypeApiName": "GraphNode",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "coverageReports",
+          "cardinality": "MANY",
+          "displayName": "coverageReports",
           "linkTypeRid": "ri.ObservatoryDomain.domain-covered-by-report.CoverageReport",
           "objectTypeApiName": "CoverageReport",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaname-leverage-synthesis-to-repository-anchor.ObservatoryDomain",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaname-leverage-synthesis-to-canonical-parent.ObservatoryDomain",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1784,8 +2037,8 @@
         "aliases": [],
         "apiName": "ObservatoryDomain",
         "datasources": [],
-        "description": "A per-domain observatory (tsumugi, keizu, kabuto, chie, shiori, abaki, shionome, busshi, hokorobi, kosatsu, inochi) contributing nodes to the multilayer graph.",
-        "displayName": "観測所領域 (Observatory Domain)",
+        "description": "A per-domain observatory (tsumugi, keizu, kabuto, chie, shiori, abaki, shionome, busshi, hokorobi, kosatsu, inochi) that monitors a specific domain and emits datoms into the multil",
+        "displayName": "Observatory Domain",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1794,6 +2047,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ObservatoryDomain.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1806,24 +2071,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainName": {
+          "domainCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DomainName",
-            "rid": "ri.ObservatoryDomain.domainName",
+            "displayName": "DomainCategory",
+            "rid": "ri.ObservatoryDomain.domainCategory",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "edgeCount": {
+          "domainName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "EdgeCount",
-            "rid": "ri.ObservatoryDomain.edgeCount",
+            "displayName": "DomainName",
+            "rid": "ri.ObservatoryDomain.domainName",
             "status": {
               "type": "active"
             },
@@ -1890,36 +2155,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastSyncAt": {
+          "lastSyncedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastSyncAt",
-            "rid": "ri.ObservatoryDomain.lastSyncAt",
+            "displayName": "LastSyncedAt",
+            "rid": "ri.ObservatoryDomain.lastSyncedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "nodeCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "NodeCount",
-            "rid": "ri.ObservatoryDomain.nodeCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "observatoryCode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservatoryCode",
-            "rid": "ri.ObservatoryDomain.observatoryCode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ObservatoryDomain.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ObservatoryDomain.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1960,7 +2225,7 @@
     "OsekaiProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1969,11 +2234,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "targetLeveragePoint",
+          "apiName": "sourceLeveragePoint",
           "cardinality": "ONE",
-          "displayName": "targetLeveragePoint",
+          "displayName": "sourceLeveragePoint",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.LeveragePoint.leverage-point-drives-proposal.OsekaiProposal",
+          "linkTypeRid": "ri.LeveragePoint.leverage-point-drives-osekai.OsekaiProposal",
           "objectTypeApiName": "LeveragePoint",
           "status": "ACTIVE"
         }
@@ -1982,8 +2247,8 @@
         "aliases": [],
         "apiName": "OsekaiProposal",
         "datasources": [],
-        "description": "A proposed opening intervention derived from the top-ranked leverage point, designed to be constitutionally incapable of producing a kill-list.",
-        "displayName": "おせっかい提案 (Osekai Proposal)",
+        "description": "A proposed opening intervention derived from the top-ranked leverage point, specifying the action to release the bottleneck and expected cross-domain impact.",
+        "displayName": "Osekai Proposal (おせっかい)",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1992,6 +2257,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OsekaiProposal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2040,24 +2317,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expectedResilienceGain": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "ExpectedResilienceGain",
-            "rid": "ri.OsekaiProposal.expectedResilienceGain",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.OsekaiProposal.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "interventionDescription": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "InterventionDescription",
+            "rid": "ri.OsekaiProposal.interventionDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OsekaiProposal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2088,36 +2377,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "safetyCharterCompliant": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "SafetyCharterCompliant",
-            "rid": "ri.OsekaiProposal.safetyCharterCompliant",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OsekaiProposal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "targetDomainsAffected": {
             "dataType": {
-              "type": "string"
+              "type": "integer"
             },
-            "displayName": "Status",
-            "rid": "ri.OsekaiProposal.status",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "targetLeveragePointId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "TargetLeveragePointId",
-            "rid": "ri.OsekaiProposal.targetLeveragePointId",
+            "displayName": "TargetDomainsAffected",
+            "rid": "ri.OsekaiProposal.targetDomainsAffected",
             "status": {
               "type": "active"
             },
@@ -2154,54 +2431,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kanameLeverageSynthesisGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kanameLeverageSynthesisGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kaname-leverage-synthesis-to-repository-anchor.ObservatoryDomain",
+          "objectTypeApiName": "ObservatoryDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kanameLeverageSynthesisDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kanameLeverageSynthesisDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kaname-leverage-synthesis-to-canonical-parent.ObservatoryDomain",
+          "objectTypeApiName": "ObservatoryDomain",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiKaname",
-    "description": "Cross-domain system-of-systems ontology modeling leverage-point synthesis, observatory graph joins, and intervention proposals across ten domains.",
-    "displayName": "Kaname Leverage-Point Ontology",
+    "description": "Cross-domain system-of-systems leverage-point (律速) synthesizer that joins per-domain observatories into a multilayer graph, computes the structural bottleneck whose release most improves resilience, a",
+    "displayName": "Kaname Leverage-Point Synthesis",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaname-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

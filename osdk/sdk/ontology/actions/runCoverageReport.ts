@@ -11,8 +11,14 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runCoverageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    connectivityIndex: {
-      displayName: 'ConnectivityIndex';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageRatio: {
+      displayName: 'CoverageRatio';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -41,12 +47,6 @@ export namespace runCoverageReport {
       nullable: false;
       type: 'string';
     };
-    gapsIdentified: {
-      displayName: 'GapsIdentified';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     generatedAt: {
       displayName: 'GeneratedAt';
       multiplicity: false;
@@ -58,6 +58,24 @@ export namespace runCoverageReport {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    stalenessThreshold: {
+      displayName: 'StalenessThreshold';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
     };
     totalDomainsCovered: {
       displayName: 'TotalDomainsCovered';
@@ -86,10 +104,12 @@ export namespace runCoverageReport {
   };
 
   /**
-   * Execute the coverage_report method to produce a domain coverage and connectivity summary.
+   * Executes a coverage analysis across all observatory domains and produces a freshness and completeness report.
    */
   export interface Params {
-    readonly connectivityIndex: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageRatio: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,11 +119,15 @@ export namespace runCoverageReport {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly gapsIdentified?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly generatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly stalenessThreshold?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly totalDomainsCovered: ActionParam.PrimitiveType<'integer'>;
 
@@ -117,7 +141,7 @@ export namespace runCoverageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute the coverage_report method to produce a domain coverage and connectivity summary.
+     * Executes a coverage analysis across all observatory domains and produces a freshness and completeness report.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runCoverageReport.Params,
@@ -132,20 +156,23 @@ export namespace runCoverageReport {
 }
 
 /**
- * Execute the coverage_report method to produce a domain coverage and connectivity summary.
+ * Executes a coverage analysis across all observatory domains and produces a freshness and completeness report.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} connectivityIndex
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} coverageRatio
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [gapsIdentified]
  * @param {ActionParam.PrimitiveType<"timestamp">} [generatedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [stalenessThreshold]
  * @param {ActionParam.PrimitiveType<"integer">} totalDomainsCovered
  * @param {ActionParam.PrimitiveType<"integer">} totalDomainsExpected
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +181,7 @@ export namespace runCoverageReport {
 export interface runCoverageReport extends ActionDefinition<runCoverageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runCoverageReport';
-    description: 'Execute the coverage_report method to produce a domain coverage and connectivity summary.';
+    description: 'Executes a coverage analysis across all observatory domains and produces a freshness and completeness report.';
     displayName: 'Run Coverage Report';
     modifiedEntities: {
       CoverageReport: {

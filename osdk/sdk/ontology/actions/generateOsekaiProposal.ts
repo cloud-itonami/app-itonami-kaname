@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateOsekaiProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,16 +41,22 @@ export namespace generateOsekaiProposal {
       nullable: false;
       type: 'string';
     };
-    expectedResilienceGain: {
-      displayName: 'ExpectedResilienceGain';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    interventionDescription: {
+      displayName: 'InterventionDescription';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     proposalTitle: {
@@ -59,23 +71,17 @@ export namespace generateOsekaiProposal {
       nullable: true;
       type: 'timestamp';
     };
-    safetyCharterCompliant: {
-      displayName: 'SafetyCharterCompliant';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    status: {
-      displayName: 'Status';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    targetLeveragePointId: {
-      displayName: 'TargetLeveragePointId';
+    targetDomainsAffected: {
+      displayName: 'TargetDomainsAffected';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +98,11 @@ export namespace generateOsekaiProposal {
   };
 
   /**
-   * Generate an intervention proposal targeting the highest-ranked leverage point, validated against the safety charter.
+   * Generates an osekai proposal from the top-ranked leverage point, specifying the opening intervention and expected cross-domain impact.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +111,19 @@ export namespace generateOsekaiProposal {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly expectedResilienceGain: ActionParam.PrimitiveType<'double'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly interventionDescription: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly proposalTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly proposedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly safetyCharterCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly targetLeveragePointId: ActionParam.PrimitiveType<'string'>;
+    readonly targetDomainsAffected: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace generateOsekaiProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generate an intervention proposal targeting the highest-ranked leverage point, validated against the safety charter.
+     * Generates an osekai proposal from the top-ranked leverage point, specifying the opening intervention and expected cross-domain impact.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateOsekaiProposal.Params,
@@ -140,30 +148,31 @@ export namespace generateOsekaiProposal {
 }
 
 /**
- * Generate an intervention proposal targeting the highest-ranked leverage point, validated against the safety charter.
+ * Generates an osekai proposal from the top-ranked leverage point, specifying the opening intervention and expected cross-domain impact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} expectedResilienceGain
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} interventionDescription
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} proposalTitle
  * @param {ActionParam.PrimitiveType<"timestamp">} [proposedAt]
- * @param {ActionParam.PrimitiveType<"boolean">} [safetyCharterCompliant]
- * @param {ActionParam.PrimitiveType<"string">} [status]
- * @param {ActionParam.PrimitiveType<"string">} targetLeveragePointId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} targetDomainsAffected
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateOsekaiProposal extends ActionDefinition<generateOsekaiProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateOsekaiProposal';
-    description: 'Generate an intervention proposal targeting the highest-ranked leverage point, validated against the safety charter.';
+    description: 'Generates an osekai proposal from the top-ranked leverage point, specifying the opening intervention and expected cross-domain impact.';
     displayName: 'Generate Osekai Proposal';
     modifiedEntities: {
       OsekaiProposal: {

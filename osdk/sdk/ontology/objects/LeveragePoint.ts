@@ -19,22 +19,25 @@ import type {
 export namespace LeveragePoint {
   export type PropertyKeys =
     | 'bridgeLoad'
+    | 'canonicalTargetId'
     | 'compositeLeverage'
     | 'concentrationScore'
     | 'createdAt'
-    | 'domainsSpanned'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isRanked'
+    | 'ontologyVerificationState'
     | 'opennessDiscount'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
-    | 'versatilityWeight';
+    | 'versatilityScore';
 
   export interface Links {
-    readonly drivenProposals: OsekaiProposal.ObjectSet;
-    readonly sourceNode: $SingleLinkAccessor<GraphNode>;
+    readonly proposedInterventions: OsekaiProposal.ObjectSet;
+    readonly sourceGraphNode: $SingleLinkAccessor<GraphNode>;
   }
 
   export interface Props {
@@ -44,6 +47,12 @@ export namespace LeveragePoint {
      *   display name: 'BridgeLoad'
      */
     readonly bridgeLoad: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,12 +71,6 @@ export namespace LeveragePoint {
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DomainsSpanned'
-     */
-    readonly domainsSpanned: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -95,9 +98,27 @@ export namespace LeveragePoint {
     /**
      *   property status: active
      *
+     *   display name: 'IsRanked'
+     */
+    readonly isRanked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OpennessDiscount'
      */
     readonly opennessDiscount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,9 +134,9 @@ export namespace LeveragePoint {
     /**
      *   property status: active
      *
-     *   display name: 'VersatilityWeight'
+     *   display name: 'VersatilityScore'
      */
-    readonly versatilityWeight: $PropType['double'] | undefined;
+    readonly versatilityScore: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -146,8 +167,8 @@ export interface LeveragePoint extends $ObjectTypeDefinition {
     strictProps: LeveragePoint.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LeveragePoint';
-    description: 'A structural position in the multilayer graph whose release most improves resilience across the maximum number of domains.';
-    displayName: '要 (Kaname)';
+    description: 'A computed structural position in the multilayer graph whose release most improves resilience across the maximum number of domains, scored by L_i = C_i · (V_i / D) · (1 + B_i) · (1';
+    displayName: 'Leverage Point (律速)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,14 +176,14 @@ export interface LeveragePoint extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drivenProposals: $ObjectMetadata.Link<OsekaiProposal, true>;
-      sourceNode: $ObjectMetadata.Link<GraphNode, false>;
+      proposedInterventions: $ObjectMetadata.Link<OsekaiProposal, true>;
+      sourceGraphNode: $ObjectMetadata.Link<GraphNode, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,6 +195,12 @@ export interface LeveragePoint extends $ObjectTypeDefinition {
        *   display name: 'BridgeLoad'
        */
       bridgeLoad: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,12 +219,6 @@ export interface LeveragePoint extends $ObjectTypeDefinition {
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DomainsSpanned'
-       */
-      domainsSpanned: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,9 +246,27 @@ export interface LeveragePoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsRanked'
+       */
+      isRanked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OpennessDiscount'
        */
       opennessDiscount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,9 +282,9 @@ export interface LeveragePoint extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VersatilityWeight'
+       *   display name: 'VersatilityScore'
        */
-      versatilityWeight: $PropertyDef<'double', 'nullable', 'single'>;
+      versatilityScore: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.LeveragePoint';
     status: 'ACTIVE';

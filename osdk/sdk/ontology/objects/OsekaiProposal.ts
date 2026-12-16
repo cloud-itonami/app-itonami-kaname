@@ -17,25 +17,32 @@ import type {
 
 export namespace OsekaiProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'expectedResilienceGain'
     | 'governanceStatus'
+    | 'interventionDescription'
+    | 'ontologyVerificationState'
     | 'proposalTitle'
     | 'proposedAt'
-    | 'safetyCharterCompliant'
-    | 'status'
-    | 'targetLeveragePointId'
+    | 'repositoryAnchorId'
+    | 'targetDomainsAffected'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly targetLeveragePoint: $SingleLinkAccessor<LeveragePoint>;
+    readonly sourceLeveragePoint: $SingleLinkAccessor<LeveragePoint>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,15 +70,21 @@ export namespace OsekaiProposal {
     /**
      *   property status: active
      *
-     *   display name: 'ExpectedResilienceGain'
-     */
-    readonly expectedResilienceGain: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'InterventionDescription'
+     */
+    readonly interventionDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,21 +100,15 @@ export namespace OsekaiProposal {
     /**
      *   property status: active
      *
-     *   display name: 'SafetyCharterCompliant'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly safetyCharterCompliant: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'TargetDomainsAffected'
      */
-    readonly status: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetLeveragePointId'
-     */
-    readonly targetLeveragePointId: $PropType['string'] | undefined;
+    readonly targetDomainsAffected: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +151,8 @@ export interface OsekaiProposal extends $ObjectTypeDefinition {
     strictProps: OsekaiProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OsekaiProposal';
-    description: 'A proposed opening intervention derived from the top-ranked leverage point, designed to be constitutionally incapable of producing a kill-list.';
-    displayName: 'おせっかい提案 (Osekai Proposal)';
+    description: 'A proposed opening intervention derived from the top-ranked leverage point, specifying the action to release the bottleneck and expected cross-domain impact.';
+    displayName: 'Osekai Proposal (おせっかい)';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface OsekaiProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      targetLeveragePoint: $ObjectMetadata.Link<LeveragePoint, false>;
+      sourceLeveragePoint: $ObjectMetadata.Link<LeveragePoint, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,15 +205,21 @@ export interface OsekaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpectedResilienceGain'
-       */
-      expectedResilienceGain: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'InterventionDescription'
+       */
+      interventionDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,21 +235,15 @@ export interface OsekaiProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SafetyCharterCompliant'
+       *   display name: 'RepositoryAnchorId'
        */
-      safetyCharterCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'TargetDomainsAffected'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetLeveragePointId'
-       */
-      targetLeveragePointId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetDomainsAffected: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

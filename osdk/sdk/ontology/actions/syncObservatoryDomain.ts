@@ -11,23 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace syncObservatoryDomain {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
+    domainCategory: {
+      displayName: 'DomainCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     domainName: {
       displayName: 'DomainName';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    edgeCount: {
-      displayName: 'EdgeCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -56,25 +62,25 @@ export namespace syncObservatoryDomain {
     isActive: {
       displayName: 'IsActive';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'boolean';
     };
-    lastSyncAt: {
-      displayName: 'LastSyncAt';
+    lastSyncedAt: {
+      displayName: 'LastSyncedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    nodeCount: {
-      displayName: 'NodeCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    observatoryCode: {
-      displayName: 'ObservatoryCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,14 +98,16 @@ export namespace syncObservatoryDomain {
   };
 
   /**
-   * Trigger data ingestion and synchronization for a specific observatory domain into the multilayer graph.
+   * Synchronizes an observatory domain with the multilayer graph, updating its lastSyncedAt timestamp and refreshing emitted datoms.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly domainName: ActionParam.PrimitiveType<'string'>;
+    readonly domainCategory: ActionParam.PrimitiveType<'string'>;
 
-    readonly edgeCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly domainName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -109,13 +117,13 @@ export namespace syncObservatoryDomain {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastSyncAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly lastSyncedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly observatoryCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +133,7 @@ export namespace syncObservatoryDomain {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Trigger data ingestion and synchronization for a specific observatory domain into the multilayer graph.
+     * Synchronizes an observatory domain with the multilayer graph, updating its lastSyncedAt timestamp and refreshing emitted datoms.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: syncObservatoryDomain.Params,
@@ -140,30 +148,31 @@ export namespace syncObservatoryDomain {
 }
 
 /**
- * Trigger data ingestion and synchronization for a specific observatory domain into the multilayer graph.
+ * Synchronizes an observatory domain with the multilayer graph, updating its lastSyncedAt timestamp and refreshing emitted datoms.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} domainCategory
  * @param {ActionParam.PrimitiveType<"string">} domainName
- * @param {ActionParam.PrimitiveType<"integer">} [edgeCount]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncAt]
- * @param {ActionParam.PrimitiveType<"integer">} nodeCount
- * @param {ActionParam.PrimitiveType<"string">} observatoryCode
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastSyncedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface syncObservatoryDomain extends ActionDefinition<syncObservatoryDomain.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'syncObservatoryDomain';
-    description: 'Trigger data ingestion and synchronization for a specific observatory domain into the multilayer graph.';
+    description: 'Synchronizes an observatory domain with the multilayer graph, updating its lastSyncedAt timestamp and refreshing emitted datoms.';
     displayName: 'Sync Observatory Domain';
     modifiedEntities: {
       ObservatoryDomain: {

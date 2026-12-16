@@ -17,6 +17,12 @@ export namespace computeLeverageRank {
       nullable: false;
       type: 'double';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     compositeLeverage: {
       displayName: 'CompositeLeverage';
       multiplicity: false;
@@ -34,12 +40,6 @@ export namespace computeLeverageRank {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    domainsSpanned: {
-      displayName: 'DomainsSpanned';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,11 +65,29 @@ export namespace computeLeverageRank {
       nullable: false;
       type: 'string';
     };
+    isRanked: {
+      displayName: 'IsRanked';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     opennessDiscount: {
       displayName: 'OpennessDiscount';
       multiplicity: false;
       nullable: true;
       type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -83,8 +101,8 @@ export namespace computeLeverageRank {
       nullable: false;
       type: 'string';
     };
-    versatilityWeight: {
-      displayName: 'VersatilityWeight';
+    versatilityScore: {
+      displayName: 'VersatilityScore';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -92,18 +110,18 @@ export namespace computeLeverageRank {
   };
 
   /**
-   * Recompute L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all graph nodes and rank them to identify the top leverage point.
+   * Recomputes the composite leverage score L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all leverage points and marks the argmax as the 要.
    */
   export interface Params {
     readonly bridgeLoad: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly compositeLeverage?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly concentrationScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly domainsSpanned?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -113,19 +131,25 @@ export namespace computeLeverageRank {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isRanked?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly opennessDiscount?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
 
-    readonly versatilityWeight: ActionParam.PrimitiveType<'double'>;
+    readonly versatilityScore: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Recompute L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all graph nodes and rank them to identify the top leverage point.
+     * Recomputes the composite leverage score L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all leverage points and marks the argmax as the 要.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeLeverageRank.Params,
@@ -140,30 +164,33 @@ export namespace computeLeverageRank {
 }
 
 /**
- * Recompute L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all graph nodes and rank them to identify the top leverage point.
+ * Recomputes the composite leverage score L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all leverage points and marks the argmax as the 要.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} bridgeLoad
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} [compositeLeverage]
  * @param {ActionParam.PrimitiveType<"double">} concentrationScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} [domainsSpanned]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRanked]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"double">} [opennessDiscount]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} versatilityWeight
+ * @param {ActionParam.PrimitiveType<"double">} versatilityScore
  */
 export interface computeLeverageRank extends ActionDefinition<computeLeverageRank.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeLeverageRank';
-    description: 'Recompute L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all graph nodes and rank them to identify the top leverage point.';
+    description: 'Recomputes the composite leverage score L_i = C_i · (V_i / D) · (1 + B_i) · (1 − open_i) for all leverage points and marks the argmax as the 要.';
     displayName: 'Compute Leverage Rank';
     modifiedEntities: {
       LeveragePoint: {

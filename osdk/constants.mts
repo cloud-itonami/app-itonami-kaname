@@ -2,9 +2,31 @@ export const REPO_FULL_NAME = "cloud-itonami/app-itonami-kaname" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-kaname-v1" as const;
 export const ONTOLOGY_NAMESPACE = "cloud.itonami.kanameleveragesynthesis" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiKaname" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Kaname Leverage-Point Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Cross-domain system-of-systems ontology modeling leverage-point synthesis, observatory graph joins, and intervention proposals across ten domains." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_DISPLAY_NAME = "Kaname Leverage-Point Synthesis" as const;
+export const ONTOLOGY_SUMMARY = "Cross-domain system-of-systems leverage-point (律速) synthesizer that joins per-domain observatories into a multilayer graph, computes the structural bottleneck whose release most improves resilience, a" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "kanameLeverageSynthesisToRepositoryAnchor",
+    "fromObject": "ObservatoryDomain",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "kanameLeverageSynthesisToCanonicalParent",
+    "fromObject": "ObservatoryDomain",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/kaname-leverage-synthesis-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -17,12 +39,12 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "LeveragePoint": "entityId",
   "ObservatoryDomain": "entityId",
-  "GraphNode": "entityId",
-  "OsekaiProposal": "entityId",
   "DatomRecord": "entityId",
-  "CoverageReport": "entityId"
+  "LeveragePoint": "entityId",
+  "OsekaiProposal": "entityId",
+  "CoverageReport": "entityId",
+  "GraphNode": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
   "compute-leverage-rank": {

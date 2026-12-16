@@ -17,14 +17,17 @@ import type {
 
 export namespace CoverageReport {
   export type PropertyKeys =
-    | 'connectivityIndex'
+    | 'canonicalTargetId'
+    | 'coverageRatio'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'gapsIdentified'
     | 'generatedAt'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stalenessThreshold'
     | 'totalDomainsCovered'
     | 'totalDomainsExpected'
     | 'updatedAt'
@@ -38,9 +41,15 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
-     *   display name: 'ConnectivityIndex'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly connectivityIndex: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageRatio'
+     */
+    readonly coverageRatio: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -68,12 +77,6 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
-     *   display name: 'GapsIdentified'
-     */
-    readonly gapsIdentified: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GeneratedAt'
      */
     readonly generatedAt: $PropType['timestamp'] | undefined;
@@ -83,6 +86,24 @@ export namespace CoverageReport {
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StalenessThreshold'
+     */
+    readonly stalenessThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +158,8 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     strictProps: CoverageReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageReport';
-    description: 'A report summarizing domain coverage and graph connectivity produced by the coverage_report method.';
-    displayName: 'カバレッジ報告 (Coverage Report)';
+    description: 'A report measuring the completeness and freshness of observatory coverage across all domains in the multilayer graph.';
+    displayName: 'Coverage Report';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,10 +167,10 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourceDomain: $ObjectMetadata.Link<ObservatoryDomain, false>;
@@ -161,9 +182,15 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConnectivityIndex'
+       *   display name: 'CanonicalTargetId'
        */
-      connectivityIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageRatio'
+       */
+      coverageRatio: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +218,6 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GapsIdentified'
-       */
-      gapsIdentified: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GeneratedAt'
        */
       generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -206,6 +227,24 @@ export interface CoverageReport extends $ObjectTypeDefinition {
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StalenessThreshold'
+       */
+      stalenessThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
